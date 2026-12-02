@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Pagewise · PDF workbench</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Pagewise home"><span aria-hidden="true">P</span>Pagewise</a>
+      <a href="https://github.com/devashish10079/genAI-project">Source on GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>PDF<br>workbench<span>.</span></h1>
+      <p>Extract text from digital or scanned PDFs, then find answers with links back to the page.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel document" aria-labelledby="document-heading" aria-busy="false">
+        <div class="panel-heading">
+          <h2 id="document-heading">Document</h2>
+          <button type="button" id="sample" class="quiet">Try a sample</button>
+        </div>
+        <label class="dropzone" id="dropzone" for="pdf">
+          <input type="file" id="pdf" accept=".pdf,application/pdf">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Choose a PDF <span>or drop it here</span></strong>
+          <small>Up to 15 MB and 40 pages</small>
+        </label>
+        <p class="status" id="upload-status" role="status"></p>
+        <div id="reader" hidden>
+          <h3 id="filename"></h3>
+          <div class="page-controls">
+            <label for="page-select">Page</label>
+            <select id="page-select" aria-label="Page number"></select>
+            <span id="method" class="method"></span>
+            <button type="button" id="download" class="quiet">Download text</button>
+          </div>
+          <p class="status" id="note" role="status"></p>
+          <pre id="page-text" tabindex="0"></pre>
+        </div>
+      </section>
+
+      <section class="panel questions" aria-labelledby="question-heading">
+        <div class="panel-heading"><h2 id="question-heading">Ask your PDF</h2></div>
+        <p class="description">Find relevant passages and open the source pages.</p>
+        <form id="question-form">
+          <label class="visually-hidden" for="question">Question</label>
+          <textarea id="question" maxlength="500" placeholder="What would you like to know?" rows="3" required disabled></textarea>
+          {% if ai_enabled %}
+          <label class="ai-option"><input type="checkbox" id="generate" disabled> Send matching excerpts and my question to OpenAI for an AI answer</label>
+          {% endif %}
+          <button id="ask" class="primary" disabled>Ask question <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="answer" id="answer" aria-live="polite">
+          <p id="answer-text">Open a document to start asking questions.</p>
+          <p class="status" id="answer-warning" hidden></p>
+          <ol id="sources"></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
